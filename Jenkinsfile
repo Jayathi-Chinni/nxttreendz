@@ -12,7 +12,7 @@ pipeline {
             sh 'docker build -t $FRONTEND:$BUILD_NUMBER ./frontend'
         } }
         stage('Push') { steps {
-            withCredentials([usernamePassword(credentialsId: 'dockerhub_credentials',
+            withCredentials([usernamePassword(credentialsId: 'nxttrendz_credentials',
                 usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
                 sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
                 sh 'docker push $BACKEND:$BUILD_NUMBER'
